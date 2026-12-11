@@ -1,12 +1,14 @@
 const mongoose = require('mongoose');
 
-
 const dbConnection = async() => {
-    const mongoUri = process.env.DB_CNN;
+    const mongoUri =
+        process.env.DB_CNN ||
+        process.env.MONGODB_URI ||
+        process.env.MONGO_URL;
 
     if (!mongoUri) {
         throw new Error(
-            'Error a la hora de inicializar BD: falta la variable de entorno DB_CNN'
+            'Error a la hora de inicializar BD: falta DB_CNN, MONGODB_URI o MONGO_URL'
         );
     }
 
