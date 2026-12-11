@@ -1,6 +1,5 @@
 //Estas son las funciones que tengo definidaS
 
-
 const {response} = require('express');
 const {validationResult} = require('express-validator');
 const Usuario = require('../../models/Usuario');
@@ -12,6 +11,8 @@ const {generarJWT} = require('../../helpers/jwt');
 
 
 const crearUsuario = async (req, res = response) =>{
+
+
 
     try{
         const { email, password } = req.body;
@@ -103,8 +104,6 @@ const loginUsuario = async (req, res = response) =>{
         });
 
     }
-    
-    
 };
 
 
