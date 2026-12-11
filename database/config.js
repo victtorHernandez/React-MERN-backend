@@ -3,20 +3,22 @@ const mongoose = require( 'mongoose' );
 
 const dbConnection = async () => {
 
+  if ( !process.env.DB_CNN ) {
+    throw new Error( 'La variable DB_CNN no esta configurada' );
+  }
+
   try {
 
     await mongoose.connect( process.env.DB_CNN, {
-      // useNewUrlParser: true, 
-      // useUnifiedTopology: true,
-      // useCreateIndex: true
+      serverSelectionTimeoutMS: 15000
     } );
 
     console.log( 'DB Online' );
 
 
   } catch ( error ) {
-    console.log( error );
-    throw new Error( 'Error a la hora de inicializar BD' );
+    console.error( `Error al conectar con MongoDB: ${ error.message }` );
+    throw error;
   }
 
 

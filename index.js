@@ -8,9 +8,6 @@ const { dbConnection } = require( './database/config' );
 // Crear el servidor de express
 const app = express();
 
-// Base de datos
-dbConnection();
-
 // CORS
 app.use( cors() );
 
@@ -30,10 +27,20 @@ app.use( '*', ( req, res ) => {
 } );
 
 
-// Escuchar peticiones
-app.listen( process.env.PORT, () => {
-  console.log( `Servidor corriendo en puerto ${ process.env.PORT }` );
-} );
+const startServer = async () => {
+  try {
+    await dbConnection();
+
+    app.listen( process.env.PORT || 3000, () => {
+      console.log( `Servidor corriendo en puerto ${ process.env.PORT || 3000 }` );
+    } );
+  } catch ( error ) {
+    console.error( 'No se pudo iniciar el servidor: la base de datos no esta disponible.' );
+    process.exit( 1 );
+  }
+};
+
+startServer();
 
 
 
