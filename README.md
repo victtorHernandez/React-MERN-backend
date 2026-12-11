@@ -1,8 +1,8 @@
 # Backend MERN - Calendar
 
-Backend que creamos en mi curso de React: de cero a experto
+## Development
 
-fernando-herrera.com
-
-## Importante
-Recuerden cambiar las variables de entorno porque el URL de la base de datos lo paso cambiando constantemente y deben de usar una base de datos de la cual ustedes tengan acceso a ella.
+1. Instalar dependencias `npm install`
+2. Clonar el archivo `.env.template` y renombrarlo a `.env`
+3. Cambiar las variables de entorno acorde a tu configuración
+4. Correr el servidor `npm start`
