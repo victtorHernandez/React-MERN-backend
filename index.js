@@ -11,9 +11,8 @@ const startServer = async () => {
     try {
         await dbConnection();
     } catch (error) {
-        console.error(error.message);
-        process.exitCode = 1;
-        return;
+        console.error(error);
+        process.exit(1);
     }
 
     // CORS
@@ -30,8 +29,10 @@ const startServer = async () => {
     app.use('/api/events', require('./routes/events') );
 
     // Escuchar peticiones
-    app.listen( process.env.PORT, () => {
-        console.log(`Servidor corriendo en puerto ${ process.env.PORT }`);
+    const port = process.env.PORT || 4002;
+
+    app.listen(port, '0.0.0.0', () => {
+        console.log(`Servidor corriendo en puerto ${port}`);
     });
 };
 
