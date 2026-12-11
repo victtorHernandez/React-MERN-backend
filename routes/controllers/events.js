@@ -52,7 +52,7 @@ const actualizarEvento = async (req, res) => {
         if(!evento){
             return res.status(404).json({
                 ok: false,
-                msg: 'Evento no existe con ese id'
+                msg: 'Evento no existe con ese idd'
             });
         }
 
