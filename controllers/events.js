@@ -1,15 +1,24 @@
 const { response } = require('express');
+const { isValidObjectId } = require('mongoose');
 const Evento = require('../models/Evento');
 
 const getEventos = async( req, res = response ) => {
 
-    const eventos = await Evento.find()
-                                .populate('user','name');
+    try {
+        const eventos = await Evento.find()
+                                    .populate('user','name');
 
-    res.json({
-        ok: true,
-        eventos
-    });
+        return res.json({
+            ok: true,
+            eventos
+        });
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            ok: false,
+            msg: 'No se pudieron obtener los eventos'
+        });
+    }
 }
 
 const crearEvento = async ( req, res = response ) => {
@@ -22,7 +31,7 @@ const crearEvento = async ( req, res = response ) => {
         
         const eventoGuardado = await evento.save();
 
-        res.json({
+        res.status(201).json({
             ok: true,
             evento: eventoGuardado
         })
@@ -41,6 +50,13 @@ const actualizarEvento = async( req, res = response ) => {
     
     const eventoId = req.params.id;
     const uid = req.uid;
+
+    if ( !isValidObjectId(eventoId) ) {
+        return res.status(400).json({
+            ok: false,
+            msg: 'ID de evento no válido'
+        });
+    }
 
     try {
 
@@ -65,7 +81,11 @@ const actualizarEvento = async( req, res = response ) => {
             user: uid
         }
 
-        const eventoActualizado = await Evento.findByIdAndUpdate( eventoId, nuevoEvento, { new: true } );
+        const eventoActualizado = await Evento.findByIdAndUpdate(
+            eventoId,
+            nuevoEvento,
+            { new: true, runValidators: true, context: 'query' }
+        );
 
         res.json({
             ok: true,
@@ -87,6 +107,13 @@ const eliminarEvento = async( req, res = response ) => {
 
     const eventoId = req.params.id;
     const uid = req.uid;
+
+    if ( !isValidObjectId(eventoId) ) {
+        return res.status(400).json({
+            ok: false,
+            msg: 'ID de evento no válido'
+        });
+    }
 
     try {
 

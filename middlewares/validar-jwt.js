@@ -1,7 +1,8 @@
 const { response } = require('express');
 const jwt = require('jsonwebtoken');
+const Usuario = require('../models/Usuario');
 
-const validarJWT = ( req, res = response, next ) => {
+const validarJWT = async ( req, res = response, next ) => {
 
     // x-token headers
     const token = req.header('x-token');
@@ -13,21 +14,50 @@ const validarJWT = ( req, res = response, next ) => {
         });
     }
 
+    let uid;
+    let tokenVersion;
+
     try {
-        
-        const { uid, name } = jwt.verify(
+        const payload = jwt.verify(
             token,
             process.env.SECRET_JWT_SEED
         );
-
-        req.uid = uid;
-        req.name = name;
-
-
+        uid = payload.uid;
+        tokenVersion = payload.tokenVersion ?? 0;
     } catch (error) {
         return res.status(401).json({
             ok: false,
             msg: 'Token no válido'
+        });
+    }
+
+    try {
+        const usuario = await Usuario.findById(uid).select('name tokenVersion');
+
+        if ( !usuario ) {
+            return res.status(401).json({
+                ok: false,
+                msg: 'Token no válido'
+            });
+        }
+
+        if ( (usuario.tokenVersion ?? 0) !== tokenVersion ) {
+            return res.status(401).json({
+                ok: false,
+                msg: 'Sesión cerrada'
+            });
+        }
+
+        req.uid = uid;
+        req.name = usuario.name;
+        req.tokenVersion = usuario.tokenVersion ?? 0;
+
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            ok: false,
+            msg: 'No se pudo validar la sesión'
         });
     }
 

@@ -8,11 +8,17 @@ const UsuarioSchema = Schema({
     email: {
         type: String,
         required: true,
-        unique: true
+        unique: true,
+        lowercase: true,
+        trim: true
     },
     password: {
         type: String,
         required: true
+    },
+    tokenVersion: {
+        type: Number,
+        default: 0
     }
 });
 
