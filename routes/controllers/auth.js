@@ -20,7 +20,7 @@ const crearUsuario = async (req, res = response) =>{
 
         const usuarioExistente = await Usuario.findOne({ email });
 
-        if(usuarioExistente) {
+        if(usuarioExistente) {  
             return res.status(400).json({
                 ok: false,
                 msg: 'Un usuario existe con ese correo'
